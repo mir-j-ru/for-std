@@ -4,6 +4,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from fastapi import Form
 from sqldef import login
+import hashlib
 
 app = FastAPI()
 
@@ -21,7 +22,9 @@ async def read_root(request: Request):
 
 @app.post("/logindef", response_class=HTMLResponse)
 async def read_root(request: Request, name: str = Form(...), password: str = Form(...)):
-    if login(name, password) == True:
-        return templates.TemplateResponse(request=request, name="logindef.html")
+    password = hashlib.sha256(password.encode())  # Не забываем про кодировку
+    hex_dig = password.hexdigest()
+    if login(name, hex_dig) == True:
+        return templates.TemplateResponse(request=request, name=".html")
     else:
         return templates.TemplateResponse(request=request, name="log.html", context={"res": "неверный пороль или имя"})
