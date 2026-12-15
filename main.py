@@ -1,0 +1,27 @@
+from fastapi import FastAPI, Request, Form
+from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+from fastapi import Form
+from sqldef import login
+
+app = FastAPI()
+
+# Подключаем статику и шаблоны
+app.mount("/static", StaticFiles(directory="static"), name="static")
+templates = Jinja2Templates(directory="templates")
+
+@app.get("/", response_class=HTMLResponse)
+async def read_root(request: Request):
+    return templates.TemplateResponse(request=request, name="index.html")
+
+@app.get("/log", response_class=HTMLResponse)
+async def read_root(request: Request):
+    return templates.TemplateResponse(request=request, name="log.html", context={"res": ""})
+
+@app.post("/logindef", response_class=HTMLResponse)
+async def read_root(request: Request, name: str = Form(...), password: str = Form(...)):
+    if login(name, password) == True:
+        return templates.TemplateResponse(request=request, name="logindef.html")
+    else:
+        return templates.TemplateResponse(request=request, name="log.html", context={"res": "неверный пороль или имя"})
