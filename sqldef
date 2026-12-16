@@ -10,9 +10,12 @@ c.execute("""CREATE TABLE IF NOT EXISTS std(
     password TEXT NOT NULL)""")
 
 def add_std(name, password, type):
+    c.execute("SELECT * FROM std HERE name =?", (name)) 
+    if c.fetchone():
+       return False
     c.execute("INSERT INTO std(name, password, type VALUES (?, ?, ?)", (name, password, type))
     con.commit()
-    return c.lastrowid
+    return True
 
 def login(username, password):
     c.execute("SELECT * FROM std WHERE name = ? AND password = ?", (username, password))
