@@ -29,8 +29,8 @@ async def read_root(request: Request, name: str = Form(...), password: str = For
     else:
         return templates.TemplateResponse(request=request, name="log.html", context={"res": "неверный пороль или имя"})
 
-@app.post("/logindef", response_class=HTMLResponse)
-async def read_root(request: Request, name: str = Form(...), password: str = Form(...)):
+@app.post("/registerdef", response_class=HTMLResponse)
+async def read_root(request: Request, name: str = Form(...), password: str = Form(...), type: str = Form(...)):
     password = hashlib.sha256(password.encode())  # Не забываем про кодировку
     hex_dig = password.hexdigest()
     if login(name, hex_dig) == True:
