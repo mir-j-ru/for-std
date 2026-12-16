@@ -6,10 +6,11 @@ c = con.cursor()
 c.execute("""CREATE TABLE IF NOT EXISTS std(
     ID SERIAL PRIMARY KEY NOT NULL,
     name TEXT NOT NULL,
+    type TEXT NOT NULL, 
     password TEXT NOT NULL)""")
 
-def add_std(name, password):
-    c.execute("INSERT INTO std(name, password) VALUES (?, ?)", (name, password))
+def add_std(name, password, type):
+    c.execute("INSERT INTO std(name, password, type VALUES (?, ?, ?)", (name, password, type))
     con.commit()
     return c.lastrowid
 
