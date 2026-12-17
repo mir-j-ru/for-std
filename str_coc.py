@@ -14,5 +14,5 @@ def test_std(name):
     return True
 def add_coc(coc):
     c.execute("INSERT INTO coc(coc) VALUES (?) ",n(coc)) 
-    c.commit() 
+    con.commit() 
     return c.lastworid() 
