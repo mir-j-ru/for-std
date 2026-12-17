@@ -4,6 +4,7 @@ con = sqlite3.connect("for_std_coc.db")
 c = con.cursor()
 
 c.execute("""CREATE TABLE IF NOT EXISTS coc(
+    coc TEXT NOT NULL, 
     )""")
 
 def test_std(name):
@@ -11,3 +12,7 @@ def test_std(name):
     if c.fetchone():
        return False
     return True
+def add_coc(coc):
+    c.execute("INSERT INTO coc(coc) VALUES (?) ",n(coc)) 
+    c.commit() 
+    return c.lastworid() 
