@@ -1,25 +1,31 @@
 import sqlite3
+import uuid
+from str_coc import test_std, add_coc
 
 con = sqlite3.connect("for_st.db")
 c = con.cursor()
 
-c.execute("""CREATE TABLE IF NOT EXISTS std(
-    ID SERIAL PRIMARY KEY NOT NULL,
+c.execute("""CREATE TABLE IF NOT EXISTS std_test(
+    ID INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
-    type TEXT NOT NULL, 
+    type TEXT NOT NULL,
+    cok TEXT NOT NULL,
     password TEXT NOT NULL)""")
 
-def add_std(name, password, type):
-    c.execute("SELECT * FROM std HERE name =?", (name)) 
+def add_std(name, password, amount):
+    c.execute("SELECT * FROM std_test WHERE name = ?", (name,))
     if c.fetchone():
        return False
-    c.execute("INSERT INTO std(name, password, type VALUES (?, ?, ?)", (name, password, type))
-    con.commit()
-    return True
+    kok = str(uuid.uuid4())
+    if test_std(kok) != False:
+        c.execute("INSERT INTO std_test(name, type, cok, password) VALUES (?, ?, ?, ?)", (name , amount, kok, password))
+        add_coc(kok)
+        con.commit()
+        return kok
 
 def login(username, password):
-    c.execute("SELECT * FROM std WHERE name = ? AND password = ?", (username, password))
+    c.execute("SELECT cok FROM std_test WHERE name = ? AND password = ?", (username, password))
     if c.fetchone():
-        return True
+        return c.fetchone()
     else:
         return False
